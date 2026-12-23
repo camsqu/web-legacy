@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 
 
@@ -37,7 +38,8 @@
 
             background-image: url("cs_assets/img1.jpg");
 
-            height: 100%;
+            height: calc(100vh - 16px);
+            height: calc(100svh - 16px);
 
             background-size: cover;
 
@@ -55,7 +57,8 @@
 
             background-image: url("cs_assets/img2.jpg");
 
-            height: 100%;
+            height: calc(100vh - 16px);
+            height: calc(100svh - 16px);
 
             background-size: cover;
 
@@ -73,7 +76,8 @@
 
             background-image: url("cs_assets/img3.jpg");
 
-            height: 100%;
+            height: calc(100vh - 16px);
+            height: calc(100svh - 16px);
 
             background-size: cover;
 
@@ -91,7 +95,8 @@
 
             background-image: url("https://i.gyazo.com/496ee0b4b6c073ace0df291059d3ab4f.png");
 
-            height: 100%;
+            height: calc(100vh - 16px);
+            height: calc(100svh - 16px);
 
             background-size: cover;
 
@@ -109,7 +114,8 @@
 
             background-image: url("https://i.gyazo.com/67163b4207b27fba140410d3901812ee.png");
 
-            height: 100%;
+            height: calc(100vh - 16px);
+            height: calc(100svh - 16px);
 
             background-size: cover;
 
@@ -127,7 +133,8 @@
 
             background-image: url("cs_assets/img6.jpg");
 
-            height: 100%;
+            height: calc(100vh - 16px);
+            height: calc(100svh - 16px);
 
             background-size: cover;
 
@@ -311,7 +318,65 @@
 
         }
 
+        /* Matches the spacing the page had before the doctype was added */
+        .header h1 {
+            margin-top: 0;
+        }
 
+        /* Archive notice */
+        :root {
+            --notice-height: 28px;
+        }
+
+        /* Same strip behind the notice, so no blue can show at its edges */
+        html {
+            background: deepskyblue linear-gradient(#ffb300, #ffb300) 0 0 / 100% var(--notice-height) repeat-x;
+        }
+
+        body {
+            padding-top: var(--notice-height);
+        }
+
+        .archive-notice {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+            height: var(--notice-height);
+            padding: 0 12px;
+            line-height: var(--notice-height);
+            background-color: #ffb300;
+            color: #222;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .archive-notice svg {
+            width: 1.2em;
+            height: 1.2em;
+            margin-right: 0.4em;
+            vertical-align: -0.2em;
+        }
+
+        .archive-notice a {
+            color: inherit;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* Phones show this page zoomed out, so the notice needs to be larger */
+        @media (max-device-width: 600px) {
+            :root {
+                --notice-height: 64px;
+            }
+
+            .archive-notice {
+                font-size: 32px;
+            }
+        }
 
     </style>
 
@@ -320,6 +385,8 @@
 
 
 <body>
+
+    <div class="archive-notice" role="note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>This is an old site, kept online as an archive. <a href="https://cameronsquire.com">Current site</a></div>
 
     <div class="parallax">
 
